@@ -2,6 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lizz Arcila · Reserva tu cita</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#15110d"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f8ecdd;--card:#fffaf3;--ink:#2a1d12;--gold:#b8892e;--gold2:#e9c875;--black:#15110d;--red:#b3202a;--green:#1f6b3a;--line:#e6d3b3;--mut:#7a6650}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1610;--card:#2a2118;--ink:#f6e9d4;--line:#4a3a28;--mut:#bfa985}}
@@ -66,7 +67,7 @@ input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:
 <main>
 <section id="home">
  <div class="card" style="text-align:center"><h2 style="font-family:'Brush Script MT',cursive;font-size:34px">Bienvenida a Lizz Arcila 🤍</h2><p>Cuida de ti, resalta tu belleza y disfruta de una experiencia única.</p>
- <p class="mut"><b>Martes a Sábado</b> · 8:00 a. m. – 8:00 p. m.<br>Lunes y domingo según disponibilidad</p><p style="margin:14px 0 8px"><b>📍 Ubícanos</b><br>Bucaramanga · Cra 4 #31-14<br><span class="mut">Frente a la droguería 12 de Octubre</span></p><div class="grp" style="margin-bottom:14px"><a class="btn s" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Cra+4+%2331-14,+Bucaramanga,+Santander,+Colombia">🗺️ Ver en Maps</a><a class="btn s" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cra+4+%2331-14,+Bucaramanga,+Santander,+Colombia">🚗 Cómo llegar</a></div><button class="btn" onclick="go('book')">Agendar mi cita 💅</button></div>
+ <p class="mut"><b>Martes a Sábado</b> · 8:00 a. m. – 8:00 p. m.<br>Lunes y domingo según disponibilidad</p><p style="margin:14px 0 8px"><b>📍 Ubícanos</b><br>Bucaramanga · Cra 4 #31-14<br><span class="mut">Frente a la droguería 12 de Octubre</span></p><div class="grp" style="margin-bottom:14px"><a class="btn s" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Cra+4+%2331-14,+Bucaramanga,+Santander,+Colombia">🗺️ Ver en Maps</a><a class="btn s" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cra+4+%2331-14,+Bucaramanga,+Santander,+Colombia">🚗 Cómo llegar</a></div><button class="btn" onclick="go('book')">Agendar mi cita 💅</button><button class="btn hide" id="inst" style="margin-top:10px">📲 Instalar la app en mi celular</button></div>
  <div class="card"><h2>Nuestro trabajo</h2><div class="gal" id="galHome"></div></div>
 </section>
 <section id="book" class="hide">
@@ -83,7 +84,7 @@ input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:
 </section>
 <section id="gal" class="hide"><div class="card"><h2>Galería</h2><div class="gal" id="galAll"></div></div></section>
 <section id="adm" class="hide">
- <div class="card" id="login"><h2>🔒 Panel de Administración</h2><label>PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><br><br><button class="btn" id="ent">Ingresar con clave</button><button class="btn hide" id="fp" style="margin-top:10px">👆 Entrar con huella</button><div id="lm"></div></div>
+ <div class="card" id="login"><h2>🔒 Panel de Administración</h2><p class="mut">Entra con tu cuenta de Google.</p><button class="btn" id="ent">Entrar con Google</button><div id="lm"></div></div>
  <div id="panel" class="hide">
   <div class="card"><div class="bar"><div class="seg" id="mode"><button data-m="m" class="on">Mes</button><button data-m="w">Semana</button><button data-m="d">Día</button></div>
   <div class="seg"><button id="pv">‹</button><button id="td">Hoy</button><button id="nx">›</button></div></div>
@@ -95,7 +96,7 @@ input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:
   <div class="card"><h2>Horario semanal normal</h2><div id="wkEd"></div><button class="btn s" id="ws">Guardar horario</button></div>
   <div class="card"><h2>Temática de temporada</h2><p class="mut">Cambia los colores, el mensaje y los efectos de toda la página. En «Automática» cambia sola según el mes.</p><select id="thSel"></select></div><div class="card"><h2>Precios</h2><div id="prEd"></div><button class="btn s" id="ps">Guardar precios</button></div>
   <div class="card"><h2>Fotos de mi trabajo</h2><input type="file" id="up" accept="image/*" multiple><div class="gal" id="galAd" style="margin-top:10px"></div></div>
-  <div class="card"><label>Cambiar PIN</label><input id="np" type="password" inputmode="numeric" placeholder="Nuevo PIN"><br><br><button class="btn s" id="npb">Guardar PIN</button> <button class="btn s g" id="fpon">👆 Activar huella</button> <button class="btn s r" id="out">Salir</button></div>
+  <div class="card"><button class="btn s r" id="out">Cerrar sesión</button></div>
  </div>
 </section>
 </main>
@@ -105,7 +106,7 @@ const money=n=>'$'+(+n||0).toLocaleString('es-CO');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEF={prices:{m:{press:60000,semi:50000,trad:30000},p:{semi:40000,trad:25000}},sched:[0,1,2,3,4,5,6].map(d=>({on:d>=2?1:0,f:8,t:20})),exc:{},pin:'1234',phone:'573186740877'};
+const DEF={prices:{m:{press:60000,semi:50000,trad:30000},p:{semi:40000,trad:25000}},sched:[0,1,2,3,4,5,6].map(d=>({on:d>=2?1:0,f:8,t:20})),exc:{},phone:'573186740877'};
 let S={cfg:JSON.parse(JSON.stringify(DEF)),appts:[],gal:[]},DB=null,isAdmin=false,mode='m',cur=new Date(),selDay=iso(new Date()),pick=null;
 /* ---------- temáticas de temporada ---------- */
 let SYM='❄',TC='rgba(255,255,255,.85)';
@@ -120,17 +121,32 @@ function applyTheme(){let k=S.cfg.theme||'auto';if(k==='auto')k={11:'navidad',1:
 function loadLS(){try{const x=JSON.parse(localStorage.getItem('lizz')||'null');if(x){S=x;S.cfg={...DEF,...x.cfg}}}catch(e){}}
 function saveLS(){if(DB)return;try{localStorage.setItem('lizz',JSON.stringify(S))}catch(e){alert('Sin espacio: usa fotos más pequeñas')}}
 async function put(col,id,o){
+ const old=col==='appts'?S.appts.find(x=>x.id===id):null;
  if(col==='cfg')S.cfg=o;else{const a=S[col==='appts'?'appts':'gal'];const i=a.findIndex(x=>x.id===id);o===null?(i>-1&&a.splice(i,1)):(i>-1?a[i]=o:a.push(o))}
  saveLS();draw();
- if(DB){try{const r=DB.collection(col).doc(id);o===null?await r.delete():await r.set(o)}catch(e){console.error(e)}}}
+ if(!DB)return true;
+ try{
+  const C=n=>DB.collection(n);
+  if(col==='appts'){
+   const live=x=>x&&x.st!=='x',tk=x=>C('taken').doc(x.date+'_'+x.h);
+   if(o&&!old)await tk(o).set({date:o.date,h:o.h}); /* reserva la hora primero: si ya estaba ocupada, falla */
+   o===null?await C('appts').doc(id).delete():await C('appts').doc(id).set(o);
+   if(old&&live(old)&&!live(o))await tk(old).delete();
+  }else o===null?await C(col).doc(id).delete():await C(col).doc(id).set(o);
+  return true;
+ }catch(e){console.error(e);if(col==='appts'&&o&&!old){S.appts=S.appts.filter(x=>x.id!==id);draw()}return false}
+}
 function sub(col,key){try{DB.collection(col).onSnapshot(s=>{if(col==='cfg'){const d=s.docs.find(x=>x.id==='main');if(d)S.cfg={...DEF,...d.data()}}else S[key]=s.docs.map(d=>({...d.data(),id:d.id}));draw()})}catch(e){}}
-(async()=>{loadLS();draw();try{DB=await window.claude?.use('db');if(DB){sub('cfg');sub('appts','appts');sub('gal','gal')}}catch(e){DB=null}draw()})();
+loadLS();draw();
+window.__setDB=d=>{DB=d;S.cfg=JSON.parse(JSON.stringify(DEF));S.gal=[];sub('cfg');sub('gal','gal');sub('taken','taken');draw()};
+window.__adminIn=()=>{isAdmin=true;sub('appts','appts');showAdm();draw()};
+window.__adminOut=()=>{isAdmin=false;S.appts=[];showAdm();draw()};
 /* ---------- navegación ---------- */
 function go(v){['home','book','gal','adm'].forEach(x=>$(x).classList.toggle('hide',x!==v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0)}
 $('nav').onclick=e=>e.target.dataset.v&&go(e.target.dataset.v);
 /* ---------- disponibilidad ---------- */
 const dayCfg=ds=>S.cfg.exc[ds]||S.cfg.sched[pd(ds).getDay()];
-function free(ds){const c=dayCfg(ds);if(!c||!c.on)return[];const t=S.appts.filter(a=>a.date===ds&&a.st!=='x').map(a=>a.h),r=[];for(let h=+c.f;h<+c.t;h++)if(!t.includes(h))r.push(h);
+function free(ds){const c=dayCfg(ds);if(!c||!c.on)return[];const t=S.appts.filter(a=>a.date===ds&&a.st!=='x').concat(S.taken||[]).filter(a=>a.date===ds).map(a=>a.h),r=[];for(let h=+c.f;h<+c.t;h++)if(!t.includes(h))r.push(h);
  if(ds===iso(new Date())){const n=new Date().getHours();return r.filter(h=>h>n)}return r}
 const hl=h=>(h%12||12)+':00 '+(h%24<12?'a. m.':'p. m.');
 const ho=(a,b,s)=>{let r='';for(let h=a;h<=b;h++)r+=`<option value="${h}" ${h==s?'selected':''}>${hl(h)}</option>`;return r};
@@ -151,7 +167,7 @@ $('go').onclick=async()=>{const m=$('bm'),fn=$('fn').value.trim(),ln=$('ln').val
  if(sel('m')==='none'&&sel('p')==='none')return err('Elige al menos un servicio.');
  if(!free(ds).includes(pick)){drawSlots();return err('Esa hora acaba de ocuparse, elige otra.')}
  const P=S.cfg.prices,a={id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),fn,ln,wp,date:ds,h:pick,m:sel('m'),p:sel('p'),tot:(P.m[sel('m')]||0)+(P.p[sel('p')]||0),st:'p'};
- await put('appts',a.id,a);m.innerHTML=`<div class="msg ok">✅ ¡Listo ${esc(fn)}! Tu cita quedó reservada para el ${esc(ds)} a las ${hl(pick)}. Total ${money(a.tot)}. Lizz la confirmará por WhatsApp.</div>`;pick=null;drawSlots()};
+ const ok=await put('appts',a.id,a);if(ok===false){drawSlots();return err('Esa hora acaba de ocuparse o hubo un error. Elige otra hora e inténtalo de nuevo.')}m.innerHTML=`<div class="msg ok">✅ ¡Listo ${esc(fn)}! Tu cita quedó reservada para el ${esc(ds)} a las ${hl(pick)}. Total ${money(a.tot)}. Lizz la confirmará por WhatsApp.</div>`;pick=null;drawSlots()};
 /* ---------- galería ---------- */
 function drawGal(){const h=S.gal.map(g=>`<div><img src="${esc(g.src)}" alt="Trabajo"></div>`).join('')||'<p class="mut">Pronto verás aquí mi trabajo ✨</p>';$('galHome').innerHTML=S.gal.slice(0,4).map(g=>`<div><img src="${esc(g.src)}" alt="Trabajo"></div>`).join('')||h;$('galAll').innerHTML=h;
  $('galAd').innerHTML=S.gal.map(g=>`<div><img src="${esc(g.src)}" alt=""><button class="x" data-del="${g.id}">×</button></div>`).join('')}
@@ -159,13 +175,9 @@ $('galAd').onclick=e=>{if(e.target.dataset.del&&confirm('¿Borrar esta foto?'))p
 $('up').onchange=async e=>{for(const f of e.target.files){const src=await shrink(f);const id='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);await put('gal',id,{id,src})}e.target.value=''};
 const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};i.src=URL.createObjectURL(f)});
 /* ---------- admin ---------- */
-function showAdm(){$('login').classList.toggle('hide',isAdmin);$('panel').classList.toggle('hide',!isAdmin);let f=null;try{f=localStorage.getItem('lizzfp')}catch(e){}$('fp').classList.toggle('hide',!f)}
-$('ent').onclick=()=>{if($('pin').value===S.cfg.pin){isAdmin=true;showAdm();draw()}else $('lm').innerHTML='<div class="msg bad">PIN incorrecto</div>'};
-$('out').onclick=()=>{isAdmin=false;$('pin').value='';showAdm()};
-const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
-$('fpon').onclick=async()=>{try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Lizz Arcila'},user:{id:rnd(16),name:'admin',displayName:'Lizz'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});localStorage.setItem('lizzfp',b64(c.rawId));alert('Huella activada en este celular ✅');showAdm()}catch(e){alert('Este celular o navegador no permitió activar la huella. Usa tu clave.')}};
-$('fp').onclick=async()=>{try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:ub(localStorage.getItem('lizzfp'))}],userVerification:'required',timeout:60000}});isAdmin=true;draw()}catch(e){$('lm').innerHTML='<div class="msg bad">No se pudo verificar la huella. Usa tu clave.</div>'}};
-$('npb').onclick=()=>{const v=$('np').value.trim();if(v.length<4)return alert('Mínimo 4 dígitos');put('cfg','main',{...S.cfg,pin:v});$('np').value='';alert('PIN cambiado')};
+function showAdm(){$('login').classList.toggle('hide',isAdmin);$('panel').classList.toggle('hide',!isAdmin);}
+$('ent').onclick=()=>{if(!window.__signIn)return $('lm').innerHTML='<div class="msg bad">Falta conectar Firebase en el archivo (paso 6).</div>';window.__signIn().catch(e=>{$('lm').innerHTML='<div class="msg bad">No se pudo iniciar sesión ('+esc(e.code||e.message)+')</div>'})};
+$('out').onclick=()=>{window.__signOut&&window.__signOut();isAdmin=false;S.appts=[];showAdm();draw()};
 $('mode').onclick=e=>{if(!e.target.dataset.m)return;mode=e.target.dataset.m;document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b===e.target));drawCal()};
 const step=d=>{if(mode==='m')cur.setMonth(cur.getMonth()+d);else cur.setDate(cur.getDate()+(mode==='w'?7*d:d));if(mode==='d')selDay=iso(cur);drawCal()};
 $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('td').onclick=()=>{cur=new Date();selDay=iso(cur);drawCal()};
@@ -203,4 +215,28 @@ let first=true;function draw(){applyTheme();$('wa').href='https://wa.me/'+S.cfg.
  for(let i=0;i<45;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6});
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  (function t(){x.clearRect(0,0,w,h);x.fillStyle=TC;f.forEach(p=>{p.y+=p.s;p.x+=Math.sin(p.d+=.01)*.5;if(p.y>h){p.y=-5;p.x=Math.random()*w}x.font=(10+p.r*4)+'px serif';x.fillText(SYM,p.x,p.y)});requestAnimationFrame(t)})()})();
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').classList.remove('hide')});
+$('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('inst').classList.add('hide')};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script type="module">
+/* ============ PASO 6: PEGA AQUÍ LOS DATOS DE TU PROYECTO FIREBASE ============ */
+const firebaseConfig={apiKey:"AIzaSyA1AZ_sGwpoU9tPesRbDJHyPk-DIJ1_ZMM",authDomain:"lizz-arcila.firebaseapp.com",projectId:"lizz-arcila",appId:"1:1003226580128:web:38047161b6f97f17ee75c5"};
+const ADMIN_EMAIL="luiscastroarcila2008@gmail.com"; /* el correo de Google de la administradora */
+/* ============================================================================= */
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+if(!firebaseConfig.apiKey.startsWith("PEGA")){
+ const app=initializeApp(firebaseConfig),fs=getFirestore(app),au=getAuth(app);
+ const shim={collection:n=>({
+  doc:id=>({set:o=>setDoc(doc(fs,n,id),o),delete:()=>deleteDoc(doc(fs,n,id))}),
+  onSnapshot:cb=>onSnapshot(collection(fs,n),s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),()=>{})})};
+ window.__signIn=()=>signInWithPopup(au,new GoogleAuthProvider());
+ window.__signOut=()=>signOut(au);
+ onAuthStateChanged(au,u=>{
+  if(u&&u.email===ADMIN_EMAIL)window.__adminIn();
+  else{if(u){signOut(au);alert("Esa cuenta no es la de la administradora.")}window.__adminOut()}});
+ window.__setDB(shim);
+}
 </script></body></html>
